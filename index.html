@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#181818">
+    <title>NEX CODE</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="titlebar">
+        <div class="brand"><img class="brand-logo" src="/src/assets/nex-code-logo.png" alt=""><button class="icon-button titlebar-search" id="activity-search" title="Rechercher dans le fichier" aria-label="Rechercher dans le fichier"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg></button><span>NEX CODE</span></div>
+        <div class="titlebar-center">Éditeur de code <span class="titlebar-divider">/</span> <span id="workspace-name">Sans dossier</span></div>
+        <div class="titlebar-actions">
+          <button class="icon-button" id="toggle-panel" title="Ouvrir le terminal" aria-label="Ouvrir le terminal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 5 5-5 5M12 17h8"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="activity-bar" aria-label="Barre d’activité">
+          <button class="activity-item selected" title="Explorateur" aria-label="Explorateur">
+            <img src="/src/assets/explorer-icon.png" alt="" aria-hidden="true">
+          </button>
+          <button class="activity-item" id="activity-project-search" title="Rechercher dans le projet" aria-label="Rechercher dans le projet">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+          </button>
+          <button class="activity-item" id="activity-ai" title="Assistant IA" aria-label="Ouvrir l’assistant IA" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M8 10h8M8 13h5"/></svg>
+          </button>
+          <div class="activity-spacer"></div>
+          <button class="activity-item" id="activity-menu-button" title="Plus d’options" aria-label="Plus d’options" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+          </button>
+          <div class="activity-menu" id="activity-menu" role="menu" hidden>
+            <button type="button" class="activity-menu-item" id="menu-settings" role="menuitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+              <span>Paramètres</span>
+            </button>
+            <button type="button" class="activity-menu-item" id="menu-archives" role="menuitem">
+              <img class="activity-menu-logo" src="/src/assets/archive-logo.png" alt="">
+              <span>Archives</span>
+            </button>
+            <button type="button" class="activity-menu-item" id="menu-github" role="menuitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5 6 18a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4.5.2M15.5 8.5 18 6a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4.5-.2M8 16l8-8"/></svg>
+              <span>Compte GitHub</span>
+            </button>
+            <button type="button" class="activity-menu-item" id="menu-preview" role="menuitemcheckbox" aria-checked="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              <span class="menu-preview-label"><span>Aperçu</span><span class="menu-preview-beta">Bêta</span></span>
+              <span class="menu-check" id="menu-preview-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span>
+            </button>
+            <button type="button" class="activity-menu-item" id="menu-shortcuts" role="menuitem">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M10 9h.01M13 9h.01M16 9h.01M7 12h.01M10 12h.01M13 12h.01M16 12h.01M8 15h8"/></svg>
+              <span class="menu-preview-label"><span>Raccourcis</span><span class="menu-preview-beta">Bêta</span></span>
+            </button>
+          </div>
+        </nav>
+
+        <aside class="sidebar">
+          <div class="sidebar-heading"><span>EXPLORATEUR</span><div class="sidebar-actions">
+            <button class="icon-button" id="new-file" title="Nouveau fichier" aria-label="Nouveau fichier">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M13 4v5h5M16.5 3v7M13 6.5h7"/></svg>
+            </button>
+            <button class="icon-button" id="new-folder" title="Nouveau dossier" aria-label="Nouveau dossier" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg>
+            </button>
+            <button class="icon-button" id="open-file" title="Ouvrir un fichier" aria-label="Ouvrir un fichier">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M13 4v5h5M14 4h6v6M20 4l-8 8"/></svg>
+            </button>
+            <button class="icon-button" id="open-folder" title="Ouvrir un dossier" aria-label="Ouvrir un dossier">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg>
+            </button>
+            <button class="icon-button" id="clear-folder" title="Sélectionnez un dossier à vider" aria-label="Sélectionnez un dossier à vider" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 13h11l1-13M9 7V4h6v3"/></svg>
+            </button>
+          </div></div>
+          <div class="workspace-heading" id="workspace-heading">
+            <button class="disclosure-arrow" id="workspace-toggle" aria-label="Réduire le dossier" aria-expanded="true">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg>
+            </button>
+            <span id="folder-label">AUCUN DOSSIER OUVERT</span>
+          </div>
+          <div class="sidebar-empty" id="sidebar-empty">Ouvrez un dossier pour parcourir vos fichiers.</div>
+          <div id="file-tree" class="file-tree" role="tree" aria-label="Fichiers du projet"></div>
+          <div class="sidebar-bottom">
+            <button class="sidebar-bottom-item" id="outline-toggle" aria-expanded="false"><svg class="outline-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg> STRUCTURE</button>
+            <div class="outline-panel" id="outline-panel" hidden>
+              <div class="outline-empty" id="outline-empty">Ouvrez un fichier pour afficher sa structure.</div>
+              <div class="outline-list" id="outline-list"></div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="workspace" id="workspace-main">
+          <div class="tabs" id="tabs"></div>
+          <div class="editor-toolbar"><span id="breadcrumb">Bienvenue <span class="breadcrumb-separator">›</span> NEX CODE</span><button id="save-file" class="save-button" title="Enregistrer (Ctrl+S)">Enregistrer</button></div>
+          <div class="editor-split" id="editor-split">
+            <div class="editor-pane" id="editor-pane">
+              <div id="editor"></div>
+              <section class="welcome" id="welcome">
+                <div class="welcome-stage">
+                  <div class="welcome-content">
+                    <div class="welcome-logo"><img class="brand-logo" src="/src/assets/nex-code-logo.png" alt="Logo NEX CODE"></div>
+                    <p class="eyebrow">VOTRE ESPACE DE DÉVELOPPEMENT</p>
+                    <h1>Bienvenue dans <span>NEX CODE</span></h1>
+                    <p class="welcome-copy">Un éditeur simple et rapide pour donner vie à vos idées.</p>
+                    <div class="welcome-actions">
+                      <button id="welcome-open-file" class="primary-button">Ouvrir un fichier <kbd>Ctrl+O</kbd></button>
+                      <button id="welcome-open-folder" class="secondary-button">Ouvrir un dossier</button>
+                      <button id="welcome-new-file" class="secondary-button">Créer un fichier</button>
+                    </div>
+                    <div class="welcome-tip"><span>✦</span> Éditeur Monaco · JavaScript · TypeScript · HTML · CSS · JSON</div>
+                  </div>
+                  <aside class="welcome-code-window" aria-hidden="true">
+                    <div class="welcome-code-titlebar">
+                      <div class="welcome-code-dots"><span></span><span></span><span></span></div>
+                      <span class="welcome-code-filename">accueil.html</span>
+                      <span class="welcome-code-state">ÉCRITURE</span>
+                    </div>
+                    <ol class="welcome-code-lines" id="welcome-code-lines"></ol>
+                    <div class="welcome-code-footer"><span class="welcome-code-indicator"></span><span>NEX CODE</span><span class="welcome-code-language">HTML</span></div>
+                  </aside>
+                </div>
+              </section>
+            </div>
+            <div class="preview-splitter" id="preview-splitter" role="separator" aria-orientation="vertical" aria-label="Redimensionner l’aperçu" tabindex="0" hidden></div>
+            <section class="preview-pane" id="preview-pane" aria-label="Aperçu du site" hidden>
+              <div class="preview-toolbar">
+                <div class="preview-heading">
+                  <span class="preview-title">APERÇU</span>
+                  <span class="preview-beta">Bêta</span>
+                </div>
+                <div class="preview-devices" role="group" aria-label="Taille de l’aperçu">
+                  <button type="button" class="preview-device active" data-preview-size="desktop" aria-label="Aperçu PC portable" aria-pressed="true" title="PC portable">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="17" height="13" rx="1.5"/><path d="M2 18h20l-1.6 2H3.6z"/></svg>
+                  </button>
+                  <button type="button" class="preview-device" data-preview-size="tablet" aria-label="Aperçu tablette" aria-pressed="false" title="Tablette">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+                  </button>
+                  <button type="button" class="preview-device" data-preview-size="phone" aria-label="Aperçu téléphone" aria-pressed="false" title="Téléphone">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="preview-canvas" id="preview-canvas" data-size="desktop">
+                <div class="preview-device-shell" id="preview-device-shell" data-device="desktop">
+                  <div class="preview-screen">
+                    <iframe id="preview-frame" title="Aperçu du code" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <section class="panel" id="panel">
+            <div class="panel-header"><div class="panel-tabs"><button class="panel-tab active" data-panel="output">SORTIE</button><button class="panel-tab" data-panel="terminal">TERMINAL</button><button class="panel-tab" id="problems-tab" data-panel="problems">PROBLÈMES <span class="problem-count" id="problems-count" hidden>0</span></button></div><button class="icon-button" id="close-panel" title="Fermer le panneau" aria-label="Fermer le panneau">×</button></div>
+            <div class="panel-content">
+              <div class="panel-view" id="output-view">Bienvenue dans NEX CODE. Ouvrez un fichier ou un dossier pour commencer.</div>
+              <div class="panel-view terminal-view" id="terminal-view" hidden>
+                <div class="terminal-log" id="terminal-log" role="log" aria-live="polite"></div>
+                <form class="terminal-form" id="terminal-form">
+                  <label for="terminal-input">PS</label>
+                  <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Saisir une commande PowerShell…">
+                  <button type="submit" class="terminal-send" aria-label="Exécuter la commande" title="Exécuter">↵</button>
+                </form>
+              </div>
+              <div class="panel-view problems-view" id="problems-view" aria-label="Problèmes détectés" hidden>
+                <div class="problems-summary" id="problems-summary"></div>
+                <div class="problems-list" id="problems-list"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+        <aside class="ai-panel" id="ai-panel" aria-label="Assistant IA" hidden>
+          <header class="ai-panel-header">
+            <div><p class="eyebrow">ASSISTANT</p><h2>IA</h2></div>
+            <div class="ai-panel-actions">
+              <button type="button" class="ai-icon-button" id="ai-new-chat" title="Nouvelle conversation" aria-label="Nouvelle conversation">↻</button>
+              <button type="button" class="ai-icon-button" id="ai-close" title="Fermer l’assistant" aria-label="Fermer l’assistant">×</button>
+            </div>
+          </header>
+          <div class="ai-provider-controls">
+            <label for="ai-provider">Fournisseur</label>
+            <select id="ai-provider">
+              <option value="openai">OpenAI (ChatGPT)</option>
+              <option value="claude">Claude (Anthropic)</option>
+              <option value="gemini">Gemini (Google)</option>
+            </select>
+            <div class="ai-provider-status" id="ai-provider-status" aria-live="polite"></div>
+            <button type="button" class="secondary-button ai-manage-keys" id="ai-manage-keys">Gérer les clés API</button>
+          </div>
+          <p class="ai-privacy-note">Vos messages sont envoyés au fournisseur choisi. Aucun fichier ni code de votre projet n’est partagé automatiquement. Vous choisissez ce que vous envoyez.</p>
+          <div class="ai-chat-messages" id="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+          <form class="ai-composer" id="ai-chat-form">
+            <label class="sr-only" for="ai-prompt">Message à l’assistant IA</label>
+            <textarea id="ai-prompt" maxlength="8000" rows="4" placeholder="Écris ton message… (Entrée pour envoyer)" spellcheck="true"></textarea>
+            <div class="ai-composer-footer"><span>Maj + Entrée pour une nouvelle ligne</span><button class="primary-button" id="ai-send" type="submit">Envoyer</button></div>
+          </form>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <div class="status-left"><span class="status-project">◈ <span id="status-project-name">NEX CODE</span></span><span id="status-message">Prêt</span></div>
+        <div class="status-right"><span id="cursor-position">Ln 1, Col 1</span><span id="language-name">Texte brut</span><span>UTF-8</span><span>CRLF</span><span>◉ Prêt</span></div>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="tree-context-menu" id="tree-context-menu" hidden>
+        <button type="button" id="context-new-folder" hidden>Nouveau dossier ici</button>
+        <button type="button" id="context-new-file" hidden>Nouveau fichier ici</button>
+        <button type="button" id="context-import-files" hidden>Importer des fichiers ici</button>
+        <button type="button" id="context-import-folder" hidden>Importer un dossier ici</button>
+        <button type="button" id="context-rename">Renommer <span>F2</span></button>
+        <button type="button" id="context-delete">Supprimer</button>
+      </div>
+
+      <dialog class="settings-dialog" id="settings-dialog">
+        <form id="settings-form">
+          <div class="dialog-heading"><div><p class="eyebrow">PERSONNALISATION</p><h2>Paramètres</h2></div><button type="button" class="icon-button" id="settings-close" aria-label="Fermer">×</button></div>
+          <label class="setting-row"><span>Thème de l’éditeur</span><select id="settings-theme"><option value="vs-dark">Sombre</option><option value="vs">Clair</option></select></label>
+          <label class="setting-row"><span>Taille du texte</span><span class="range-control"><input id="settings-font-size" type="range" min="11" max="22" step="1"><output id="settings-font-size-value">14 px</output></span></label>
+          <label class="setting-row"><span>Terminal par défaut</span><select id="settings-shell"><option value="powershell">PowerShell</option><option value="cmd">Invite de commandes</option></select></label>
+          <div class="dialog-actions"><button type="button" class="secondary-button" id="settings-reset">Valeurs par défaut</button><span></span><button type="button" class="secondary-button" id="settings-cancel">Annuler</button><button type="submit" class="primary-button">Appliquer</button></div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog shortcuts-dialog" id="shortcuts-dialog">
+        <form id="shortcuts-form">
+          <div class="dialog-heading"><div><p class="eyebrow">BÊTA</p><h2>Raccourcis clavier</h2></div><button type="button" class="icon-button" id="shortcuts-close" aria-label="Fermer">×</button></div>
+          <label class="setting-check"><input id="shortcuts-enabled" type="checkbox"><span>Activer les raccourcis</span></label>
+          <p class="shortcut-hint">Clique sur une touche, puis appuie sur le raccourci souhaité. Les raccourcis ne s’activent pas pendant la saisie dans l’éditeur de code.</p>
+          <div class="shortcut-list">
+            <label class="shortcut-row"><span>Activer l’aperçu</span><input class="shortcut-key" id="shortcut-preview-on" data-shortcut-key="previewOn" type="text" readonly aria-label="Touche pour activer l’aperçu"></label>
+            <label class="shortcut-row"><span>Désactiver l’aperçu</span><input class="shortcut-key" id="shortcut-preview-off" data-shortcut-key="previewOff" type="text" readonly aria-label="Touche pour désactiver l’aperçu"></label>
+            <label class="shortcut-row"><span>Ouvrir les paramètres</span><input class="shortcut-key" id="shortcut-settings-open" data-shortcut-key="settingsOpen" type="text" readonly aria-label="Touche pour ouvrir les paramètres"></label>
+            <label class="shortcut-row"><span>Fermer les paramètres</span><input class="shortcut-key" id="shortcut-settings-close" data-shortcut-key="settingsClose" type="text" readonly aria-label="Touche pour fermer les paramètres"></label>
+            <label class="shortcut-row"><span>Ouvrir la recherche projet</span><input class="shortcut-key" id="shortcut-search-open" data-shortcut-key="searchOpen" type="text" readonly aria-label="Touche pour ouvrir la recherche projet"></label>
+            <label class="shortcut-row"><span>Fermer la recherche projet</span><input class="shortcut-key" id="shortcut-search-close" data-shortcut-key="searchClose" type="text" readonly aria-label="Touche pour fermer la recherche projet"></label>
+          </div>
+          <div class="dialog-actions"><button type="button" class="secondary-button" id="shortcuts-reset">Valeurs par défaut</button><span></span><button type="button" class="secondary-button" id="shortcuts-cancel">Annuler</button><button type="submit" class="primary-button">Appliquer</button></div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog archives-dialog" id="archives-dialog" aria-labelledby="archives-title">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">HISTORIQUE DES SAUVEGARDES</p><h2 id="archives-title">Archives de code</h2></div>
+          <button type="button" class="icon-button" id="archives-close" aria-label="Fermer les archives">×</button>
+        </div>
+        <p class="archive-note">Les versions différentes sont archivées sur cet ordinateur, en dehors du dossier du projet. Au premier enregistrement après cette mise à jour, la version déjà présente sur le disque et la nouvelle version sont conservées. Les sauvegardes antérieures à cette fonction ne peuvent pas être récupérées.</p>
+        <p class="archive-summary" id="archive-summary" aria-live="polite"></p>
+        <div class="archive-list" id="archive-list" role="list" aria-label="Versions sauvegardées"></div>
+        <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="archives-done">Fermer</button></div>
+      </dialog>
+
+      <dialog class="settings-dialog archive-details-dialog" id="archive-details-dialog" aria-labelledby="archive-details-title">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">DÉTAILS DE LA SAUVEGARDE</p><h2 id="archive-details-title">Modifications du fichier</h2></div>
+          <button type="button" class="icon-button" id="archive-details-close" aria-label="Fermer les détails">×</button>
+        </div>
+        <p class="archive-details-summary" id="archive-details-summary"></p>
+        <p class="archive-diff-hint" id="archive-diff-hint"></p>
+        <div class="archive-diff-editor" id="archive-diff-editor" aria-label="Différences entre les versions"></div>
+        <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="archive-details-done">Fermer</button></div>
+      </dialog>
+
+      <dialog class="settings-dialog github-dialog" id="github-dialog" aria-labelledby="github-title">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">COMPTE</p><h2 id="github-title">Connexion à GitHub</h2></div>
+          <button type="button" class="icon-button" id="github-close" aria-label="Fermer la connexion GitHub">×</button>
+        </div>
+        <p class="github-security-note">La connexion s’effectue sur le site officiel de GitHub. NEX CODE ne demande jamais votre mot de passe et ne demande pour le moment que la lecture du profil, sans accès aux dépôts. Le jeton d’accès est chiffré par Windows et n’est pas transmis à l’interface.</p>
+        <section class="github-client-setup">
+          <label class="github-client-label" for="github-client-id">Identifiant client OAuth GitHub (public)</label>
+          <div class="github-client-row">
+            <input id="github-client-id" class="github-client-input" type="text" autocomplete="off" spellcheck="false" placeholder="Iv1.…">
+            <button type="button" class="secondary-button" id="github-client-save">Enregistrer</button>
+          </div>
+          <p class="github-client-help">Créez une OAuth App GitHub, activez « Device Flow », puis collez son identifiant client. Ne collez jamais le secret client.</p>
+          <a class="github-setup-link" href="https://github.com/settings/applications/new" data-external-url>Créer une OAuth App sur GitHub</a>
+        </section>
+        <p class="github-connection-status" id="github-connection-status" aria-live="polite"></p>
+        <button type="button" class="primary-button github-connect-button" id="github-connect" disabled>Se connecter à GitHub</button>
+        <section class="github-connected" id="github-connected" hidden>
+          <p>Compte connecté : <strong id="github-account-login"></strong></p>
+          <button type="button" class="secondary-button" id="github-disconnect">Déconnecter ce compte</button>
+        </section>
+        <section class="github-authorization" id="github-authorization" hidden>
+          <p>Ouvrez GitHub et saisissez ce code :</p>
+          <output class="github-user-code" id="github-user-code"></output>
+          <button type="button" class="secondary-button" id="github-open-verification">Ouvrir la page de validation</button>
+          <p class="github-poll-status" id="github-poll-status" aria-live="polite"></p>
+          <button type="button" class="secondary-button" id="github-auth-cancel">Annuler la connexion</button>
+        </section>
+        <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="github-done">Fermer</button></div>
+      </dialog>
+
+      <dialog class="settings-dialog project-search-dialog" id="project-search-dialog">
+        <form id="project-search-form">
+          <div class="dialog-heading"><div><p class="eyebrow">RECHERCHE DU PROJET</p><h2>Rechercher</h2></div><button type="button" class="icon-button" id="project-search-close" aria-label="Fermer la recherche">×</button></div>
+          <label class="project-search-label" for="project-search-input">Rechercher dans le dossier ouvert</label>
+          <input class="project-search-input" id="project-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Saisir un texte ou un mot…">
+          <p class="project-search-hint">La touche de fermeture ne coupe pas la saisie ; Échap ferme toujours la fenêtre.</p>
+          <p class="project-search-summary" id="project-search-summary" aria-live="polite"></p>
+          <div class="project-search-results" id="project-search-results" role="list" aria-label="Résultats de recherche"></div>
+          <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="project-search-cancel">Fermer</button></div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog ai-keys-dialog" id="ai-keys-dialog">
+        <form id="ai-keys-form">
+          <div class="dialog-heading"><div><p class="eyebrow">CONFIDENTIALITÉ</p><h2>Clés API des assistants</h2></div><button type="button" class="icon-button" id="ai-keys-close" aria-label="Fermer">×</button></div>
+          <p class="ai-key-security-note">Les clés sont chiffrées et protégées sur cet ordinateur grâce à Windows. Elles ne sont jamais affichées dans l’interface et servent uniquement à contacter le fournisseur choisi. Celui-ci reçoit tes messages et applique ses propres règles de confidentialité et de facturation.</p>
+          <section class="ai-key-provider" data-ai-provider="openai">
+            <h3>OpenAI (ChatGPT)</h3>
+            <label class="ai-key-label" for="ai-key-openai">Clé API</label>
+            <div class="ai-key-row"><input id="ai-key-openai" type="password" autocomplete="new-password" spellcheck="false" placeholder="Coller une clé API"><button type="button" class="secondary-button" data-ai-save="openai">Enregistrer</button><button type="button" class="secondary-button" data-ai-remove="openai">Supprimer</button></div>
+            <p class="ai-key-status" id="ai-key-status-openai" aria-live="polite">Aucune clé enregistrée</p>
+            <p class="ai-key-disclaimer">Cette API est payante et sa facturation est distincte d’un abonnement ChatGPT. Pour créer votre clé API et consulter les tarifs, rendez-vous sur le site officiel d’OpenAI : <a href="https://platform.openai.com/api-keys" data-external-url>https://platform.openai.com/api-keys</a><br>Ce service est indépendant de NEX CODE. NEX CODE n’est ni affilié ni associé à OpenAI et ne prend pas en charge la facturation de cette API.</p>
+          </section>
+          <section class="ai-key-provider" data-ai-provider="claude">
+            <h3>Claude (Anthropic)</h3>
+            <label class="ai-key-label" for="ai-key-claude">Clé API</label>
+            <div class="ai-key-row"><input id="ai-key-claude" type="password" autocomplete="new-password" spellcheck="false" placeholder="Coller une clé API"><button type="button" class="secondary-button" data-ai-save="claude">Enregistrer</button><button type="button" class="secondary-button" data-ai-remove="claude">Supprimer</button></div>
+            <p class="ai-key-status" id="ai-key-status-claude" aria-live="polite">Aucune clé enregistrée</p>
+            <p class="ai-key-disclaimer">Cette API est payante. Pour créer votre clé API et consulter les tarifs, rendez-vous sur le site officiel d’Anthropic : <a href="https://console.anthropic.com/" data-external-url>https://console.anthropic.com/</a><br>Ce service est indépendant de NEX CODE. NEX CODE n’est ni affilié ni associé à Anthropic et ne prend pas en charge la facturation de cette API.</p>
+          </section>
+          <section class="ai-key-provider" data-ai-provider="gemini">
+            <h3>Gemini (Google)</h3>
+            <label class="ai-key-label" for="ai-key-gemini">Clé API</label>
+            <div class="ai-key-row"><input id="ai-key-gemini" type="password" autocomplete="new-password" spellcheck="false" placeholder="Coller une clé API"><button type="button" class="secondary-button" data-ai-save="gemini">Enregistrer</button><button type="button" class="secondary-button" data-ai-remove="gemini">Supprimer</button></div>
+            <p class="ai-key-status" id="ai-key-status-gemini" aria-live="polite">Aucune clé enregistrée</p>
+            <p class="ai-key-disclaimer">L’utilisation de l’API Gemini peut entraîner des frais selon le service et l’usage. Pour créer une clé API et consulter les tarifs, rendez-vous sur le site officiel Google AI Studio : <a href="https://aistudio.google.com/apikey" data-external-url>https://aistudio.google.com/apikey</a><br>Ce service est indépendant de NEX CODE. NEX CODE n’est ni affilié ni associé à Google et ne prend pas en charge la facturation de cette API.</p>
+          </section>
+          <div class="ai-info-links">
+            <button type="button" class="ai-info-link" data-ai-info-open="api-guide">En savoir plus sur les clés API</button>
+            <button type="button" class="ai-info-link" data-ai-info-open="comparison">Comparer les intelligences artificielles</button>
+          </div>
+          <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="ai-keys-done">Fermer</button></div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog ai-info-dialog" id="ai-api-guide-dialog" aria-labelledby="ai-api-guide-title">
+        <div class="ai-info-header">
+          <div><p class="eyebrow">GUIDE</p><h2 id="ai-api-guide-title">Comprendre les clés API et les services d'intelligence artificielle dans NEX CODE</h2></div>
+          <button type="button" class="icon-button" data-ai-info-close aria-label="Fermer le guide">×</button>
+        </div>
+        <article class="ai-info-content">
+          <section>
+            <h3>1. Qu'est-ce qu'une clé API ?</h3>
+            <p>Une clé API est un identifiant personnel permettant à une application ou à un logiciel de communiquer avec un service externe.</p>
+            <p>Dans NEX CODE, les clés API permettent de connecter différents assistants d'intelligence artificielle afin de bénéficier de fonctionnalités avancées d'aide à la programmation, de génération de code, d'explication d'erreurs et d'assistance technique.</p>
+            <p>NEX CODE ne fournit pas directement les modèles d'intelligence artificielle. Les réponses sont générées par les fournisseurs auxquels vous choisissez de vous connecter.</p>
+          </section>
+          <section>
+            <h3>2. Les fournisseurs compatibles</h3>
+            <p>NEX CODE peut prendre en charge plusieurs fournisseurs :</p>
+            <ul>
+              <li><strong>Google Gemini</strong> : propose une offre API gratuite avec certaines limites, ainsi que des offres payantes.</li>
+              <li><strong>Anthropic Claude</strong> : propose une API avec facturation selon l'utilisation.</li>
+              <li><strong>OpenAI ChatGPT</strong> : propose une API indépendante de l'abonnement ChatGPT, avec une facturation selon l'utilisation.</li>
+            </ul>
+            <p>Chaque fournisseur possède ses propres conditions, tarifs, limites et règles d'utilisation.</p>
+          </section>
+          <section>
+            <h3>3. Les clés API sont-elles gratuites ?</h3>
+            <p>Cela dépend du fournisseur.</p>
+            <p>Certains services proposent des quotas gratuits, tandis que d'autres nécessitent un moyen de paiement pour utiliser leur API.</p>
+            <p><strong>Attention :</strong> une clé API n'est pas nécessairement gratuite simplement parce que sa création est gratuite.</p>
+            <p>Avant toute utilisation, vérifiez les tarifs et les conditions directement sur le site officiel du fournisseur.</p>
+          </section>
+          <section>
+            <h3>4. Est-il possible d'utiliser une clé API sur son ordinateur personnel ?</h3>
+            <p>Oui. Une clé API peut être utilisée depuis un ordinateur personnel.</p>
+            <p>Cependant, elle doit être protégée correctement. Il est déconseillé de l'inscrire directement dans le code source de NEX CODE, de la partager ou de l'intégrer dans une version publique du logiciel.</p>
+            <p>Pour une utilisation locale, NEX CODE doit conserver les clés dans un espace sécurisé, avec des protections adaptées. Il faut également éviter de les afficher dans les journaux, les captures d'écran ou les messages d'erreur.</p>
+            <p>Une clé compromise peut être utilisée par une autre personne et entraîner une consommation facturée sur votre compte fournisseur.</p>
+            <p><strong>Conseil :</strong> utilisez une clé distincte pour chaque service et révoquez-la immédiatement si vous pensez qu'elle a été exposée.</p>
+          </section>
+          <section>
+            <h3>5. Quel est le rôle de NEX CODE ?</h3>
+            <p>NEX CODE est un logiciel indépendant destiné à faciliter le développement informatique.</p>
+            <p>Son système d'intégration IA permet notamment de :</p>
+            <ul>
+              <li>Connecter un fournisseur d'intelligence artificielle.</li>
+              <li>Envoyer des demandes d'assistance à l'IA.</li>
+              <li>Obtenir des explications sur du code.</li>
+              <li>Demander des suggestions et des corrections.</li>
+              <li>Faciliter la compréhension des erreurs de programmation.</li>
+            </ul>
+            <p>NEX CODE agit comme une interface entre l'utilisateur et le fournisseur sélectionné.</p>
+          </section>
+          <section>
+            <h3>6. Facturation et responsabilité</h3>
+            <p>NEX CODE ne vend aucune clé API et ne fournit aucun crédit d'utilisation auprès des fournisseurs externes.</p>
+            <p>Les éventuels frais liés à l'utilisation d'une API sont directement déterminés et facturés par le fournisseur concerné, selon ses propres conditions.</p>
+            <p>L'utilisateur reste responsable de son compte fournisseur, de sa clé API, de ses paramètres de facturation et de sa consommation.</p>
+          </section>
+          <section>
+            <h3>7. Indépendance des services</h3>
+            <p>NEX CODE est un projet indépendant.</p>
+            <p>Il n'est ni affilié, ni sponsorisé, ni officiellement associé à Google, Anthropic ou OpenAI.</p>
+            <p>Les noms Gemini, Claude et ChatGPT sont utilisés uniquement pour identifier les services compatibles.</p>
+            <p>Pour toute question concernant les tarifs, les comptes, les limites ou les clés API, veuillez contacter directement le fournisseur concerné.</p>
+          </section>
+          <p class="ai-info-signoff"><strong>NEX CODE — Votre environnement de développement, vos outils, vos choix.</strong></p>
+        </article>
+        <div class="ai-info-actions"><button type="button" class="secondary-button" data-ai-info-close>Fermer</button></div>
+      </dialog>
+
+      <dialog class="settings-dialog ai-info-dialog" id="ai-comparison-dialog" aria-labelledby="ai-comparison-title">
+        <div class="ai-info-header">
+          <div><p class="eyebrow">COMPARATIF</p><h2 id="ai-comparison-title">Comparatif des intelligences artificielles – NEX CODE</h2></div>
+          <button type="button" class="icon-button" data-ai-info-close aria-label="Fermer le comparatif">×</button>
+        </div>
+        <article class="ai-info-content">
+          <p>Découvrez une estimation des capacités de programmation des trois intelligences artificielles compatibles avec NEX CODE.</p>
+          <section class="ai-comparison-card">
+            <h3><strong>ChatGPT – OpenAI : 95/100</strong></h3>
+            <p>Excellente capacité de programmation, de résolution de problèmes, de correction d'erreurs et d'assistance au développement.</p>
+          </section>
+          <section class="ai-comparison-card">
+            <h3><strong>Claude – Anthropic : 96/100</strong></h3>
+            <p>Très performant pour comprendre des projets complexes, analyser du code et développer des fonctionnalités avancées.</p>
+          </section>
+          <section class="ai-comparison-card">
+            <h3><strong>Gemini – Google : 91/100</strong></h3>
+            <p>Très bon pour générer du code, analyser des fichiers et accompagner les développeurs dans leurs projets.</p>
+          </section>
+          <section>
+            <h3>Comment interpréter ces résultats ?</h3>
+            <p>Ces scores sont des estimations indicatives établies à titre informatif. Ils ne constituent pas des résultats de tests officiels et ne garantissent pas la qualité des réponses.</p>
+            <p>Les performances peuvent varier selon le modèle utilisé, la version de l'IA, le langage de programmation et la complexité de la demande.</p>
+          </section>
+          <p class="ai-info-signoff"><strong>NEX CODE vous laisse le choix de votre intelligence artificielle afin de vous permettre de travailler avec le service qui correspond le mieux à vos besoins.</strong></p>
+        </article>
+        <div class="ai-info-actions"><button type="button" class="secondary-button" data-ai-info-close>Fermer</button></div>
+      </dialog>
+
+      <dialog class="settings-dialog rename-dialog" id="rename-dialog">
+        <form id="rename-form">
+          <div class="dialog-heading"><div><p class="eyebrow">EXPLORATEUR</p><h2>Renommer</h2></div><button type="button" class="icon-button" id="rename-close" aria-label="Fermer">×</button></div>
+          <label class="rename-label" for="rename-input">Nouveau nom</label>
+          <input id="rename-input" class="rename-input" type="text" autocomplete="off" spellcheck="false">
+          <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="rename-cancel">Annuler</button><button type="submit" class="primary-button">Renommer</button></div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog rename-dialog" id="folder-dialog">
+        <form id="folder-form">
+          <div class="dialog-heading"><div><p class="eyebrow">EXPLORATEUR</p><h2>Nouveau dossier</h2></div><button type="button" class="icon-button" id="folder-close" aria-label="Fermer">×</button></div>
+          <label class="rename-label" for="folder-name">Nom du dossier</label>
+          <input id="folder-name" class="rename-input" type="text" autocomplete="off" spellcheck="false">
+          <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="folder-cancel">Annuler</button><button type="submit" class="primary-button">Créer</button></div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog rename-dialog" id="file-dialog">
+        <form id="file-form">
+          <div class="dialog-heading"><div><p class="eyebrow">EXPLORATEUR</p><h2>Nouveau fichier</h2></div><button type="button" class="icon-button" id="file-close" aria-label="Fermer">×</button></div>
+          <label class="rename-label" for="file-name">Nom du fichier</label>
+          <input id="file-name" class="rename-input" type="text" autocomplete="off" spellcheck="false">
+          <div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="file-cancel">Annuler</button><button type="submit" class="primary-button">Créer</button></div>
+        </form>
+      </dialog>
+    </div>
+    <script type="module" src="/src/scripts/app.js"></script>
+  </body>
+</html>
